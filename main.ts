@@ -158,7 +158,9 @@ await runBot({
           token_amount: holding.token_amount,
           max_slippage_bps: 3000,
         });
-        t.sold = true;
+        // Do not mark sold on issue: a rejected/failed sell must be retried
+        // next batch. pendingSell already prevents duplicate sells while
+        // this order is in flight, and a filled sell removes the position.
       }
     }
 
